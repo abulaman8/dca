@@ -7,7 +7,6 @@ import { LayoutDashboard, CheckSquare, Users } from "lucide-react";
 const DCA_NAV_ITEMS = [
     { label: "My Dashboard", href: "/dca", icon: LayoutDashboard },
     { label: "Assigned Cases", href: "/dca/cases", icon: CheckSquare },
-    { label: "Team Performance", href: "/dca/team", icon: Users },
 ];
 
 export default function DCALayout({

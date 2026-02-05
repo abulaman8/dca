@@ -1,17 +1,11 @@
-"use client";
-
 import Link from "next/link";
 import { Search, Filter, ArrowUpRight } from "lucide-react";
-
-const TICKETS = [
-    { id: "TCK-9901", customer: "Acme Corp", dca: "Eagle Collections", amount: "$15,000", status: "Negotiating", date: "Feb 1" },
-    { id: "TCK-9902", customer: "Globex Inc", dca: "Global Recover", amount: "$4,200", status: "New", date: "Feb 1" },
-    { id: "TCK-9903", customer: "Soylent Corp", dca: "Eagle Collections", amount: "$50,000", status: "Payment Pending", date: "Jan 30" },
-    { id: "TCK-9904", customer: "Umbrella Corp", dca: "Apex Agencies", amount: "$120,500", status: "Escalated", date: "Jan 28" },
-    { id: "TCK-9905", customer: "Cyberdyne Systems", dca: "TechCollect", amount: "$8,900", status: "New", date: "Jan 25" },
-];
+import { format } from "date-fns";
+import { MOCK_TICKETS } from "@/lib/mock-data";
 
 export default function TicketList() {
+    const allTickets = MOCK_TICKETS;
+
     return (
         <div className="p-8">
             <div className="flex justify-between items-center mb-8">
@@ -48,26 +42,26 @@ export default function TicketList() {
                         </tr>
                     </thead>
                     <tbody>
-                        {TICKETS.map((ticket) => (
+                        {allTickets.map((ticket) => (
                             <tr key={ticket.id} className="border-b border-slate-800 hover:bg-slate-800/50 transition-colors">
-                                <td className="px-6 py-4 font-medium text-white">{ticket.id}</td>
-                                <td className="px-6 py-4">{ticket.customer}</td>
-                                <td className="px-6 py-4 text-orange-400">{ticket.dca}</td>
-                                <td className="px-6 py-4 font-bold text-white">{ticket.amount}</td>
+                                <td className="px-6 py-4 font-medium text-white text-xs font-mono">{ticket.id}</td>
+                                <td className="px-6 py-4">{ticket.customerName}</td>
+                                <td className="px-6 py-4 text-orange-400">{ticket.dcaName || 'Unassigned'}</td>
+                                <td className="px-6 py-4 font-bold text-white">${ticket.amount.toLocaleString()}</td>
                                 <td className="px-6 py-4">
                                     <span className={`px-2 py-1 rounded-full text-xs font-medium 
-                      ${ticket.status === 'New' ? 'bg-blue-500/20 text-blue-400' : ''}
-                      ${ticket.status === 'Negotiating' ? 'bg-yellow-500/20 text-yellow-500' : ''}
-                      ${ticket.status === 'Payment Pending' ? 'bg-green-500/20 text-green-500' : ''}
-                      ${ticket.status === 'Escalated' ? 'bg-red-500/20 text-red-500' : ''}
+                      ${ticket.status === 'NEW' ? 'bg-blue-500/20 text-blue-400' : ''}
+                      ${ticket.status === 'NEGOTIATING' ? 'bg-yellow-500/20 text-yellow-500' : ''}
+                      ${ticket.status === 'PAYMENT_PENDING' ? 'bg-green-500/20 text-green-500' : ''}
+                      ${ticket.status === 'CLOSED_PAID' ? 'bg-slate-500/20 text-slate-300' : ''}
                     `}>
                                         {ticket.status}
                                     </span>
                                 </td>
-                                <td className="px-6 py-4">{ticket.date}</td>
+                                <td className="px-6 py-4">{ticket.createdAt ? format(new Date(ticket.createdAt), 'MMM d, yyyy') : 'N/A'}</td>
                                 <td className="px-6 py-4">
                                     <Link
-                                        href={ticket.id === 'TCK-9901' ? '/fedex/tickets/TCK-9901' : '#'}
+                                        href={`/fedex/tickets/${ticket.id}`}
                                         className="inline-flex items-center gap-1 text-orange-500 hover:text-orange-400 font-medium transition-colors"
                                     >
                                         View <ArrowUpRight size={14} />
