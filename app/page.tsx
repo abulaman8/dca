@@ -1,65 +1,88 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Shield, Building2, User, ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-4">
+      <div className="max-w-4xl w-full">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 tracking-tight">
+            FedEx <span className="text-orange-500">SmartRecover</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto">
+            The next-generation intelligent debt collection and recovery platform.
+            Select your role to explore the prototype.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* FedEx Card */}
+          <Link
+            href="/fedex"
+            className="group relative overflow-hidden rounded-2xl bg-white/5 p-8 hover:bg-white/10 transition-all border border-white/10 hover:border-orange-500/50"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+              <Shield size={120} />
+            </div>
+            <div className="relative z-10">
+              <div className="size-12 rounded-full bg-orange-500/20 flex items-center justify-center mb-6 text-orange-500">
+                <Shield size={24} />
+              </div>
+              <h2 className="text-2xl font-semibold text-white mb-2">FedEx Enterprise</h2>
+              <p className="text-slate-400 mb-6">
+                Central command center. Monitor DCAs, approve discounts, and view AI insights.
+              </p>
+              <div className="flex items-center text-orange-400 font-medium group-hover:translate-x-1 transition-transform">
+                Enter Portal <ArrowRight className="ml-2" size={16} />
+              </div>
+            </div>
+          </Link>
+
+          {/* DCA Card */}
+          <Link
+            href="/dca"
+            className="group relative overflow-hidden rounded-2xl bg-white/5 p-8 hover:bg-white/10 transition-all border border-white/10 hover:border-purple-500/50"
           >
-            Documentation
-          </a>
+            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+              <Building2 size={120} />
+            </div>
+            <div className="relative z-10">
+              <div className="size-12 rounded-full bg-purple-500/20 flex items-center justify-center mb-6 text-purple-500">
+                <Building2 size={24} />
+              </div>
+              <h2 className="text-2xl font-semibold text-white mb-2">DCA Partner</h2>
+              <p className="text-slate-400 mb-6">
+                Agency workspace. Manage assigned tickets, update status, and track recovery.
+              </p>
+              <div className="flex items-center text-purple-400 font-medium group-hover:translate-x-1 transition-transform">
+                Enter Portal <ArrowRight className="ml-2" size={16} />
+              </div>
+            </div>
+          </Link>
+
+          {/* Customer Card */}
+          <Link
+            href="/customer"
+            className="group relative overflow-hidden rounded-2xl bg-white/5 p-8 hover:bg-white/10 transition-all border border-white/10 hover:border-blue-500/50"
+          >
+            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+              <User size={120} />
+            </div>
+            <div className="relative z-10">
+              <div className="size-12 rounded-full bg-blue-500/20 flex items-center justify-center mb-6 text-blue-500">
+                <User size={24} />
+              </div>
+              <h2 className="text-2xl font-semibold text-white mb-2">Customer</h2>
+              <p className="text-slate-400 mb-6">
+                Self-service portal. View outstanding invoices, chat with support, and pay securely.
+              </p>
+              <div className="flex items-center text-blue-400 font-medium group-hover:translate-x-1 transition-transform">
+                Enter Portal <ArrowRight className="ml-2" size={16} />
+              </div>
+            </div>
+          </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
