@@ -7,7 +7,7 @@ export default function Home() {
       <div className="max-w-4xl w-full">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 tracking-tight">
-            FedEx <span className="text-orange-500">SmartRecover</span>
+            <span className="text-orange-500">SmartRecover</span>
           </h1>
           <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto">
             The next-generation intelligent debt collection and recovery platform.
